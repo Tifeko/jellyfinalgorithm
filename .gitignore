@@ -1,0 +1,13 @@
+bin/
+obj/
+artifacts/
+*.user
+.vs/
+.idea/
+
+# test server state (generated)
+docker/config/
+docker/cache/
+docker/media/
+docker/plugins/
+docker/.token

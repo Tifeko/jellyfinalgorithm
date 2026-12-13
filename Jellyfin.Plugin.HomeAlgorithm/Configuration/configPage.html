@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Home Algorithm</title>
+</head>
+<body>
+    <div id="HomeAlgorithmConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
+        <div data-role="content">
+            <div class="content-primary">
+                <form id="HomeAlgorithmConfigForm">
+                    <div class="verticalSection">
+                        <h2 class="sectionTitle">Home Algorithm</h2>
+                        <p>Replaces the home page with rows built from what each user has watched. Clients can also read the rows from <code>/HomeAlgorithm/Home</code>.</p>
+                    </div>
+
+                    <h3 class="sectionTitle">Web client</h3>
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="InjectClientScript" name="InjectClientScript" type="checkbox" is="emby-checkbox" />
+                            <span>Replace the web home page</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Adds the Home Algorithm script to the web client. Reload the browser after changing this.</div>
+                    </div>
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="PatchIndexFileOnDisk" name="PatchIndexFileOnDisk" type="checkbox" is="emby-checkbox" />
+                            <span>Also write the script into index.html on disk</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Only needed if the web client is served by something other than Jellyfin. Undone when you switch it off.</div>
+                    </div>
+
+                    <h3 class="sectionTitle">Sections</h3>
+                    <div class="checkboxContainer"><label class="emby-checkbox-label"><input id="ShowContinueWatching" type="checkbox" is="emby-checkbox" /><span>Continue watching / next up</span></label></div>
+                    <div class="checkboxContainer"><label class="emby-checkbox-label"><input id="ShowTopPicks" type="checkbox" is="emby-checkbox" /><span>Top picks for you</span></label></div>
+                    <div class="checkboxContainer"><label class="emby-checkbox-label"><input id="ShowBecauseYouWatched" type="checkbox" is="emby-checkbox" /><span>Because you watched…</span></label></div>
+                    <div class="checkboxContainer"><label class="emby-checkbox-label"><input id="ShowNewReleases" type="checkbox" is="emby-checkbox" /><span>New releases</span></label></div>
+                    <div class="checkboxContainer"><label class="emby-checkbox-label"><input id="ShowFavorites" type="checkbox" is="emby-checkbox" /><span>Your favourites (not watched yet)</span></label></div>
+                    <div class="checkboxContainer"><label class="emby-checkbox-label"><input id="ShowGenres" type="checkbox" is="emby-checkbox" /><span>Favourite genres</span></label></div>
+                    <div class="checkboxContainer"><label class="emby-checkbox-label"><input id="ShowPeople" type="checkbox" is="emby-checkbox" /><span>More from people you like</span></label></div>
+                    <div class="checkboxContainer"><label class="emby-checkbox-label"><input id="ShowHiddenGems" type="checkbox" is="emby-checkbox" /><span>Hidden gems</span></label></div>
+                    <div class="checkboxContainer"><label class="emby-checkbox-label"><input id="ShowShortOnTime" type="checkbox" is="emby-checkbox" /><span>Short on time</span></label></div>
+                    <div class="checkboxContainer"><label class="emby-checkbox-label"><input id="ShowSomethingDifferent" type="checkbox" is="emby-checkbox" /><span>Something different</span></label></div>
+                    <div class="checkboxContainer"><label class="emby-checkbox-label"><input id="ShowWatchAgain" type="checkbox" is="emby-checkbox" /><span>Watch again</span></label></div>
+                    <div class="checkboxContainer"><label class="emby-checkbox-label"><input id="ShowPopular" type="checkbox" is="emby-checkbox" /><span>Popular on this server (only titles at least two other users watched; never shows who)</span></label></div>
+
+                    <div class="inputContainer"><input is="emby-input" type="number" id="ItemsPerRow" min="1" max="100" label="Items per row" /></div>
+                    <div class="inputContainer"><input is="emby-input" type="number" id="BecauseYouWatchedRows" min="0" max="10" label="Number of “Because you watched” rows" /></div>
+                    <div class="inputContainer"><input is="emby-input" type="number" id="GenreRows" min="0" max="10" label="Number of favourite genre rows" /></div>
+                    <div class="inputContainer"><input is="emby-input" type="number" id="PeopleRows" min="0" max="10" label="Number of “More from” rows" /></div>
+                    <div class="inputContainer"><input is="emby-input" type="number" id="MinItemsPerRow" min="1" max="50" label="Minimum items to show a recommendation row" /></div>
+                    <div class="inputContainer"><input is="emby-input" type="number" id="NewReleaseAddedDays" min="0" label="New releases: added within (days)" /></div>
+                    <div class="inputContainer"><input is="emby-input" type="number" id="NewReleasePremiereMonths" min="0" label="New releases: premiered within (months)" /></div>
+
+                    <div class="inputContainer"><input is="emby-input" type="number" id="ShortMovieMinutes" min="1" label="Short on time: longest movie (minutes)" /></div>
+                    <div class="inputContainer"><input is="emby-input" type="number" id="HiddenGemMinAgeDays" min="0" label="Hidden gems: in the library for at least (days)" /></div>
+
+                    <h3 class="sectionTitle">Algorithm</h3>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="RecencyHalfLifeDays" min="0" step="1" label="Taste half-life (days)" />
+                        <div class="fieldDescription">After this many days, a watched title counts half as much. 0 turns decay off.</div>
+                    </div>
+                    <div class="inputContainer"><input is="emby-input" type="number" id="WeightGenre" min="0" step="0.01" label="Weight: genres" /></div>
+                    <div class="inputContainer"><input is="emby-input" type="number" id="WeightPeople" min="0" step="0.01" label="Weight: cast &amp; crew" /></div>
+                    <div class="inputContainer"><input is="emby-input" type="number" id="WeightTags" min="0" step="0.01" label="Weight: tags" /></div>
+                    <div class="inputContainer"><input is="emby-input" type="number" id="WeightStudio" min="0" step="0.01" label="Weight: studios" /></div>
+                    <div class="inputContainer"><input is="emby-input" type="number" id="WeightDecade" min="0" step="0.01" label="Weight: decade" /></div>
+                    <div class="inputContainer"><input is="emby-input" type="number" id="WeightRating" min="0" step="0.01" label="Weight: community rating" /></div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="DiversityPenalty" min="0" max="1" step="0.01" label="Genre diversity (0–1)" />
+                        <div class="fieldDescription">Higher values mix more genres into each row.</div>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="BecauseYouWatchedSimilarityShare" min="0" max="1" step="0.05" label="“Because you watched”: similarity share (0–1)" />
+                        <div class="fieldDescription">How much these rows follow the seed title rather than your overall taste.</div>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="MinSimilarity" min="0" max="1" step="0.01" label="“Because you watched”: minimum similarity (0–1)" />
+                        <div class="fieldDescription">Raise it for tighter, shorter rows; lower it for small libraries.</div>
+                    </div>
+                    <div class="inputContainer"><input is="emby-input" type="number" id="CacheMinutes" min="0" label="Cache home page for (minutes)" /></div>
+
+                    <div>
+                        <button is="emby-button" type="submit" class="raised button-submit block emby-button"><span>Save</span></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <script type="text/javascript">
+            (function () {
+                var pluginId = 'c31dcff3-91dc-4bbc-b084-eb37d7cef40e';
+                var bools = ['InjectClientScript', 'PatchIndexFileOnDisk', 'ShowContinueWatching', 'ShowTopPicks', 'ShowBecauseYouWatched', 'ShowNewReleases',
+                    'ShowFavorites', 'ShowGenres', 'ShowPeople', 'ShowHiddenGems', 'ShowShortOnTime', 'ShowSomethingDifferent', 'ShowWatchAgain', 'ShowPopular'];
+                var numbers = ['ItemsPerRow', 'BecauseYouWatchedRows', 'GenreRows', 'PeopleRows', 'ShortMovieMinutes', 'HiddenGemMinAgeDays', 'MinItemsPerRow', 'NewReleaseAddedDays', 'NewReleasePremiereMonths',
+                    'RecencyHalfLifeDays', 'WeightGenre', 'WeightPeople', 'WeightTags', 'WeightStudio', 'WeightDecade', 'WeightRating',
+                    'DiversityPenalty', 'BecauseYouWatchedSimilarityShare', 'MinSimilarity', 'CacheMinutes'];
+                var page = document.querySelector('#HomeAlgorithmConfigPage');
+
+                page.addEventListener('pageshow', function () {
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                        bools.forEach(function (k) { page.querySelector('#' + k).checked = !!config[k]; });
+                        numbers.forEach(function (k) { page.querySelector('#' + k).value = config[k]; });
+                        Dashboard.hideLoadingMsg();
+                    });
+                });
+
+                page.querySelector('#HomeAlgorithmConfigForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                        bools.forEach(function (k) { config[k] = page.querySelector('#' + k).checked; });
+                        numbers.forEach(function (k) {
+                            var v = parseFloat(page.querySelector('#' + k).value);
+                            if (!isNaN(v)) { config[k] = v; }
+                        });
+                        ApiClient.updatePluginConfiguration(pluginId, config).then(Dashboard.processPluginConfigurationUpdateResult);
+                    });
+                    return false;
+                });
+            })();
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+name: "Home Algorithm"
+guid: "c31dcff3-91dc-4bbc-b084-eb37d7cef40e"
+version: "1.0.0.0"
+targetAbi: "12.4.0.0"
+framework: "net10.0"
+overview: "Personalised home page built from what you've watched"
+description: "Replaces the home page with continue watching, top picks, because you watched, and new releases."
+category: "General"
+owner: "local"
+artifacts:
+  - "Jellyfin.Plugin.HomeAlgorithm.dll"
+changelog: "Initial version"

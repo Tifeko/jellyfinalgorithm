@@ -1,0 +1,17 @@
+# Throwaway Jellyfin test server for the Home Algorithm plugin.
+#   scripts/build.sh && scripts/make-test-media.sh && docker compose -f docker/docker-compose.yml up -d
+# (scripts/server.sh does the same without compose, and also works with podman.)
+services:
+  jellyfin:
+    image: docker.io/jellyfin/jellyfin:12.4
+    container_name: jellyfin-homealgorithm
+    ports:
+      - "8096:8096"
+    volumes:
+      - ./config:/config
+      - ./cache:/cache
+      - ./media:/media:ro
+      - ./plugins/HomeAlgorithm:/config/plugins/HomeAlgorithm_1.0.0.0
+    environment:
+      - JELLYFIN_PublishedServerUrl=http://127.0.0.1:8096
+    restart: unless-stopped
