@@ -48,7 +48,7 @@ To start over: `scripts/server.sh down`, then delete `docker/config` and `docker
 
 ## Install on a real server
 
-Copy `docker/plugins/HomeAlgorithm/` to `<jellyfin config>/plugins/HomeAlgorithm_1.0.0.0/` and restart Jellyfin.
+Copy `docker/plugins/HomeAlgorithm/` to `<jellyfin config>/plugins/HomeAlgorithm_0.1.0/` and restart Jellyfin.
 Settings are under Dashboard → Plugins → Home Algorithm.
 
 ## How ranking works

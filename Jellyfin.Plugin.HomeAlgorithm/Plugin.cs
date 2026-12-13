@@ -19,6 +19,8 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
     public Plugin(IApplicationPaths applicationPaths, IXmlSerializer xmlSerializer)
         : base(applicationPaths, xmlSerializer)
     {
+        // .NET pads assembly versions to four parts; report "0.1.0" like the manifest does, not "0.1.0.0".
+        SetAttributes(AssemblyFilePath, DataFolderPath, System.Version.Parse(Version.ToString(3)));
         Instance = this;
     }
 

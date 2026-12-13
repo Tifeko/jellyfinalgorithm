@@ -7,7 +7,7 @@ source "$ROOT/scripts/engine.sh"
 
 SDK_IMAGE="mcr.microsoft.com/dotnet/sdk:10.0"
 OUT="$ROOT/docker/plugins/HomeAlgorithm"
-VERSION="1.0.0.0"
+VERSION="0.1.0"
 
 mkdir -p "$ROOT/artifacts" "$OUT"
 

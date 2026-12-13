@@ -1,0 +1,16 @@
+[{
+  "guid": "c31dcff3-91dc-4bbc-b084-eb37d7cef40e",
+  "name": "Home Algorithm",
+  "overview": "Personalised home page built from what you've watched",
+  "description": "Replaces the home page with rows based on what you've watched.",
+  "owner": "Tifeko",
+  "category": "General",
+  "versions": [{
+    "version": "0.1.0",
+    "changelog": "Initial version",
+    "targetAbi": "12.4.0.0",
+    "sourceUrl": "https://github.com/Tifeko/jellyfinalgorithm/releases/download/0.1.0/HomeAlgorithm.zip",
+    "checksum": "40b88595062ababca92ce3dffa49376d",
+    "timestamp": "2026-12-13T00:00:00Z"
+  }]
+}]
