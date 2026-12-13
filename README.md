@@ -1,5 +1,10 @@
 # Home Algorithm for Jellyfin
 
+> [!WARNING]
+> **This project is vibe coded.** The code was written by an AI (Claude) and has not been thoroughly reviewed
+> by a human. It has automated tests and was tried on a small test server, but not on a large real library.
+> Expect bugs, back up your Jellyfin config before installing, and use it at your own risk.
+
 A Jellyfin **12.4** server plugin that replaces the web home page with rows based on what each user has watched:
 
 | Row | What's in it |
